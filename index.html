@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive toast notification UI upgrade with basic and premium variants.">
+<title>Toast Notification UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>TOAST NOTIFICATION UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo">
+    <h2>BASIC TOAST NOTIFICATION</h2>
+    <div class="button-row basic-buttons" aria-label="Create basic toast notification">
+      <button data-kind="success" data-target="basic" class="success">Success</button>
+      <button data-kind="info" data-target="basic" class="info">Info</button>
+      <button data-kind="warning" data-target="basic" class="warning">Warning</button>
+      <button data-kind="error" data-target="basic" class="error">Error</button>
+    </div>
+    <div class="toast-area basic-area" id="basic-area" aria-live="polite" aria-label="Basic notifications"></div>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM TOAST NOTIFICATION</h2>
+    <div class="button-row premium-buttons" aria-label="Create premium toast notification">
+      <button data-kind="success" data-target="premium" class="success">Success</button>
+      <button data-kind="info" data-target="premium" class="info">Info</button>
+      <button data-kind="warning" data-target="premium" class="warning">Warning</button>
+      <button data-kind="error" data-target="premium" class="error">Error</button>
+    </div>
+    <div class="toast-area premium-area" id="premium-area" aria-live="polite" aria-label="Premium notifications"></div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript examples">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header><pre><code>&lt;div class="toast success"&gt;
+  &lt;span class="toast-icon"&gt;✓&lt;/span&gt;
+  &lt;div class="toast-content"&gt;
+    &lt;strong&gt;Success&lt;/strong&gt;
+    &lt;small&gt;Everything went smoothly!&lt;/small&gt;
+  &lt;/div&gt;
+  &lt;button class="close"&gt;×&lt;/button&gt;
+&lt;/div&gt;</code></pre></article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header><pre><code>.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  color: white;
+  animation: slideIn .3s ease;
+}
+.toast.success { background: #16885c; }
+.toast.info { background: #168fc0; }
+.toast.warning { background: #d69b08; }
+.toast.error { background: #d94252; }</code></pre></article>
+    <article class="code-panel wide"><header><span class="dots"><i></i><i></i><i></i></span><b>JavaScript</b></header><pre><code>function showToast(type, variant) {
+  const toast = document.createElement("div");
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `
+    &lt;span class="toast-icon"&gt;${icons[type]}&lt;/span&gt;
+    &lt;div class="toast-content"&gt;
+      &lt;strong&gt;${titles[type]}&lt;/strong&gt;
+      &lt;small&gt;${messages[type]}&lt;/small&gt;
+    &lt;/div&gt;
+    &lt;button class="close" aria-label="Close"&gt;×&lt;/button&gt;`;
+  toast.querySelector(".close").onclick = () =&gt; dismissToast(toast);
+  document.querySelector(`#${variant}-area`).prepend(toast);
+  setTimeout(() =&gt; dismissToast(toast), 5000);
+}</code></pre></article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
